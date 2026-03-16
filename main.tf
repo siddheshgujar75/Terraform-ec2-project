@@ -28,9 +28,9 @@ resource "aws_security_group" "web_sg" {
 }
 
 resource "aws_instance" "web_server" {
-  ami           = "ami-0f559c3642608c138"
-  instance_type = "t2.micro"
-  key_name      = "terraform-key"
+  ami           = var.ami_id
+  instance_type = var.instance_type
+  key_name      = var.key_name
 
   security_groups = [aws_security_group.web_sg.name]
 
